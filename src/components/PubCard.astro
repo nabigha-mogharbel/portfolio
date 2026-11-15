@@ -1,0 +1,92 @@
+---
+import type { Publication } from "../publication-config";
+
+interface Props {
+    pub: Publication;
+}
+
+const { pub } = Astro.props;
+---
+
+<article class="publication-card">
+    <h2>
+        <a href={pub.url} target="_blank" data-external="true">
+            {pub.title}
+        </a>
+    </h2>
+    <div>
+        <div class="bibliography-authors">
+            {pub.author.flatMap((author, index) => [
+                <span>{author}</span>,
+                index < pub.author.length - 1 ? <span>, </span> : null,
+            ])}
+        </div>
+        <div class="bibliography-details">
+            <span class="publication-publisher">{pub.journal}</span>{" "}
+            <span> • </span> <span>{pub.year}</span>
+        </div>
+    </div>
+    <details class="publication-abstract">
+        <summary class="abstract-summary">
+            <span>Abstract</span>
+        </summary>
+        <div class="abstract-reveal">
+            <div class="abstract-content">{pub.abstract}</div>
+        </div>
+    </details>
+    <p class="keywords">
+        {pub.keywords!.map((keyword) => (
+            <span class="keyword"># {keyword}</span>
+        ))}
+    </p>
+
+</article>
+
+<style>
+    .publication-card {
+        display: flex;
+        min-inline-size: 0;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.5rem;
+        border: 1px solid var(--muted);
+        border-radius: 8px;
+        padding: 8px;
+    }
+    .publication-card h2 {
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .publication-card a:is(:hover, :focus-visible) {
+        color: var(--accent);
+    }
+
+    .publication-publisher {
+        font-weight: 700;
+    }
+
+    .abstract-summary {
+        cursor: pointer;
+    }
+
+    .abstract-reveal {
+        display: grid;
+        transform-origin: top;
+        font-size: var(--abstract);
+    }
+
+    .keywords {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.5rem;
+        margin: 0;
+    }
+    .keyword {
+        border: 1px solid var(--accent);
+        padding: 4px 6px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+    }
+</style>
+<script></script>

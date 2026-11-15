@@ -1,0 +1,108 @@
+---
+import type { CV } from "../cv-config.ts";
+
+interface Props {
+    entry: CV;
+}
+
+const { entry } = Astro.props;
+---
+
+<li class="timeline-item">
+    <div class="timeline-marker" aria-hidden="true">
+        <div class="timeline-line"></div>
+        <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-content">
+        <div class="timeline-date">
+            <span class="timeline-date">
+                <span>
+                    <time datetime="2026-02-01T00:00:00Z">
+                        {entry.startDate}
+                    </time>
+                    <span aria-hidden="true"> – </span>
+                    <time datetime="2026-07-01T00:00:00Z">{entry.endDate}</time>
+                </span>
+            </span>
+        </div>
+        <p class="experience-title">{entry.title}</p>
+        <p class="experience-location">
+            {entry.orgs.map((org, idx) => (
+  <>
+    <a
+      href={entry.orgUrls[idx]}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-external="true"
+    >
+      {org}
+    </a>
+    {idx < entry.orgs.length - 1 && ", "}
+  </>
+))}
+            <span aria-hidden="true"> – </span>
+            <span class="experience-location">{entry.location}</span>
+        </p>
+    </div>
+</li>
+
+<style>
+    .timeline-item {
+        position: relative;
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .timeline-marker {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .timeline-dot {
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        margin-block-start: 0.35rem;
+        border: 2px solid var(--accent);
+        border-radius: 50%;
+        background: var(--accent);
+    }
+
+    .timeline-line {
+        position: absolute;
+        inset-block: 0.5rem 0;
+        inset-inline-start: 50%;
+        border-inline-start: 2px dashed var(--accent);
+        transform: translateX(-50%);
+    }
+
+    .timeline-item:last-child .timeline-line {
+        display: none;
+    }
+
+    .timeline-content {
+        flex: 1;
+        padding:0px 8px 8px 8px;
+    }
+    .timeline-content p{
+        margin:0;
+    }
+    .timeline-date {
+        margin-block-end: var(--space-3xs);
+    }
+    .timeline-date {
+        display: inline-flex;
+        flex-shrink: 0;
+        /* color: var(--muted); */
+        font-size: 0.9rem;
+        text-transform: uppercase;
+    }
+    .experience-title {
+        font-size: 1.3rem;
+    }
+    .experience-location {
+        font-size: 1rem;
+    }
+</style>

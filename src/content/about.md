@@ -1,1 +1,0 @@
-BioHealth Engineering graduate with background in experimental and computational biology as well as scientific and software programming.

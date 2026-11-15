@@ -1,69 +1,65 @@
-:root {
-  /* https://utopia.fyi/grid/calculator?c=320,16,1.125,1024,18,1.2,6,1,&s=0.75%7C0.5%7C0.25,1.5%7C2%7C3%7C4%7C6,s-l%7Cs-m&g=s,m,2xl,12 */
-  --space-3xs: clamp(0.25rem, 0.2269rem + 0.1127vw, 0.3125rem);
-  --space-2xs: clamp(0.5rem, 0.4769rem + 0.1127vw, 0.5625rem);
-  --space-xs: clamp(0.75rem, 0.7038rem + 0.2255vw, 0.875rem);
-  --space-s: clamp(1rem, 0.9538rem + 0.2255vw, 1.125rem);
-  --space-m: clamp(1.5rem, 1.4307rem + 0.3382vw, 1.6875rem);
-  --space-l: clamp(2rem, 1.9076rem + 0.451vw, 2.25rem);
-  --space-xl: clamp(3rem, 2.8613rem + 0.6764vw, 3.375rem);
-  --space-2xl: clamp(4rem, 3.8151rem + 0.9019vw, 4.5rem);
-  --space-3xl: clamp(6rem, 5.7227rem + 1.3529vw, 6.75rem);
+/* :root{
+    --hf-paddingLR: 1.5rem;
+    --hf-paddingTB: 1rem;
+    --hf-gap: 1rem;
+    --margin: 1.5rem 1rem;
+    --radius: 0.5rem;
+    --card-padding: 0.8rem 1.2rem;
+    --tlCard-padding:0 0.75rem 0.9rem 0.75rem;
+    --page-title-gap: 1rem;
 
-  --space-3xs-2xs: clamp(0.25rem, 0.1344rem + 0.5637vw, 0.5625rem);
-  --space-2xs-xs: clamp(0.5rem, 0.3613rem + 0.6764vw, 0.875rem);
-  --space-xs-s: clamp(0.75rem, 0.6113rem + 0.6764vw, 1.125rem);
-  --space-s-m: clamp(1rem, 0.7458rem + 1.2401vw, 1.6875rem);
-  --space-m-l: clamp(1.5rem, 1.2227rem + 1.3529vw, 2.25rem);
-  --space-l-xl: clamp(2rem, 1.4915rem + 2.4803vw, 3.375rem);
-  --space-xl-2xl: clamp(3rem, 2.4453rem + 2.7057vw, 4.5rem);
-  --space-2xl-3xl: clamp(4rem, 2.9831rem + 4.9605vw, 6.75rem);
-
-  --grid-max-width: 75.94rem;
-  --grid-gutter: var(--space-s-m);
-  --grid-columns: 12;
-  --grid-edge: max(
-    var(--grid-gutter),
-    (100% - var(--grid-max-width)) /
-    2 +
-    var(--grid-gutter)
-  );
-  --grid-column-width: calc(
-    (
-      min(100%, var(--grid-max-width)) -
-      (var(--grid-columns) + 1) *
-      var(--grid-gutter)
-    ) /
-    var(--grid-columns)
-  );
-  --bar-gutter: max(var(--grid-gutter), (100% - var(--measure)) / 2);
-  --bar-border-image: linear-gradient(
-      to right,
-      transparent 0 var(--bar-gutter),
-      var(--border) 0 calc(100% - var(--bar-gutter)),
-      transparent 0
-    )
-    1;
-
-  --page-offset-top: var(--space-xl);
-  --page-offset-bottom: var(--space-m);
 }
+    <style is:global> */
 
-html {
-  scrollbar-gutter: stable;
-  overflow-x: clip;
-
-  @media (width < 64rem) {
-    --bar-nav-height: calc(2rem + 2 * var(--space-2xs) + 2px);
-    --bar-toc-height: 0px;
-    scroll-padding-block-start: calc(
-      var(--bar-nav-height) +
-      var(--bar-toc-height) +
-      var(--space-2xs)
-    );
-
-    &:has(page-toc) {
-      --bar-toc-height: calc(1.5 * var(--step--1) + 2 * var(--space-2xs) + 2px);
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
   }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+main {
+
+    flex-grow: 1;
+    font: 400 1.0625rem/1.65 var(--font-body);
+
+
 }
+a {
+    color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+.wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+ol,
+ul,
+menu {
+  list-style: none;
+}
+/* cell drawing colors and shapes */
+.ec{--bg:#e7eff1;--text:#22343b;--om:#2f7160;--peri:#efe8cf;--pg:#c7a43d;--im:#bf7436;--imd:#e1a56c;--cyto:#faf7ea;--dna:#2b4a9b;--dna2:#e2812a;--nuc:#dbe3f5;--rl:#8658a6;--rs:#bb90d3;--prot:#a8cfc3;--prots:#3f8d78;--enz:#6db8a4;--mrna:#d4658b;--glc:#58bfae;--glcs:#1f7f72;--atp:#f4b82f;--atps:#b98210;--hp:#e0564d;--nadh:#4d7fd2;--etc:#6f93cf;--etcs:#3c5f9c;--syn:#eea04a;--syns:#b96a1b;--pts:#9879c9;--ptss:#6a4aa0;--porin:#7fb3a3;--flag:#5c7a6e;--pili:#7a9488;--ftsz:#d94f8a;--rot:#5a3a14;--q:#c3c7bf;--qs:#868d83;--ace:#9cc94a;--aces:#5f8a1c}
+@media (prefers-color-scheme: dark){.ec{--bg:#10202a;--text:#d8e6ea;--om:#6fc7aa;--peri:#2e3524;--pg:#d9bc50;--im:#e49a5a;--imd:#b87038;--cyto:#1c2822;--dna:#8fb2ff;--dna2:#ffa24a;--nuc:#2a3a5f;--rl:#b690d6;--rs:#d8bdee;--prot:#35594f;--prots:#79cdb6;--enz:#3f8a78;--mrna:#ff86a8;--glc:#4fcdb9;--glcs:#97efe0;--atp:#ffc94d;--atps:#ffe08f;--hp:#ff7a6e;--nadh:#7aa5ff;--etc:#3f5f9d;--etcs:#8fb2f0;--syn:#d98730;--syns:#ffc27a;--pts:#7a5fb5;--ptss:#c0a6f0;--porin:#3f7f6d;--flag:#9ab9ac;--pili:#8fae9f;--ftsz:#ff6aa8;--rot:#ffe6c2;--q:#4a524d;--qs:#97a39b;--ace:#a9d95b;--aces:#e2f6a8}}

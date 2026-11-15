@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CVList from "../components/CVList.astro";
+import { education, experiences } from "../cv-config";
+---
+<Layout title="Experience" description="Resume">
+    <div id="cvContainer">
+      <CVList title="Education" entries={education} />
+      <CVList
+        title="Research"
+        entries={experiences.filter((i) => i.category === "research")}
+      />
+      <CVList
+        title="Professional experience"
+        entries={experiences.filter((i) => i.category === "professional")}
+      />
+    </div>
+</Layout>
+<style>
+
+  #cvContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap:2rem;
+  }
+</style>

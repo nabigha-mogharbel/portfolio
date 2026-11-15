@@ -1,0 +1,129 @@
+---
+import { SITE } from "../site-config";
+import Icn_theme from "../components/Icn_theme.astro";
+---
+
+<header>
+  <div class="wrap header-row">
+    <a class="brand" href="/">
+      {SITE.author}
+    </a>
+    <nav aria-label="Primary">
+      <a
+        href="/publications"
+        aria-current={
+          Astro.url.pathname === "/publications" ? "page" : undefined
+        }
+      >
+        Publications
+      </a>
+      <a
+        href="/cv"
+        aria-current={Astro.url.pathname === "/cv" ? "page" : undefined}
+      >
+        CV
+      </a>
+      <button id="toggle-theme" aria-label="Toggle theme">
+        <Icn_theme />
+      </button>
+    </nav>
+  </div>
+</header>
+
+<style>
+
+
+
+  a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 700;
+
+  }
+
+  #theme-toggle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+
+.header-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
+
+}
+
+.brand {
+    font: 700 1.05rem var(--font-head);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    font: 500 0.95rem var(--font-head);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--muted);
+}
+
+nav a:hover {
+    color: var(--ink);
+}
+#toggle-theme {
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#toggle-theme:hover {
+    color: var(--accent);
+}
+  
+</style>
+<script>
+  function initThemeToggle() {
+    const themeButton =
+      document.querySelector<HTMLButtonElement>("#toggle-theme");
+
+    if (!themeButton || themeButton.dataset.initialized === "true") return;
+
+    themeButton.dataset.initialized = "true";
+
+    const updateButton = () => {
+      const isDark = document.documentElement.dataset.theme === "dark";
+
+      themeButton.setAttribute("aria-pressed", String(isDark));
+    };
+
+    updateButton();
+
+    themeButton.addEventListener("click", () => {
+      const currentTheme = document.documentElement.dataset.theme;
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+      document.documentElement.dataset.theme = newTheme;
+
+      // Save the user's explicit preference
+      localStorage.setItem("theme", newTheme);
+
+      updateButton();
+    });
+  }
+
+  document.addEventListener("astro:page-load", initThemeToggle);
+
+  initThemeToggle();
+</script>

@@ -1,0 +1,12 @@
+:root {
+  --page-title: 1.75rem;
+  --tl-title: 1.4rem;
+  --header-title: 1.5rem;
+  --header-link: 1rem;
+  --font-weight-bold: 700;
+  --card-title: 1.25rem;
+  --keyword: 0.75rem;
+  --abstract: 0.9rem;
+  --font-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+}

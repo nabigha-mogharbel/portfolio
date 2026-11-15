@@ -1,0 +1,36 @@
+---
+import CVCard from "./CVCard.astro";
+import type { CV } from "../cv-config";
+
+interface Props {
+    entries: CV[];
+    title: string;
+}
+
+const { entries, title } = Astro.props;
+---
+
+<section class="timelineContainer" data-spacing="default">
+    <section-heading>
+        <h2 id="career highlights">{title}</h2>
+    </section-heading>
+    <ul class="timeline">
+        {entries.map((entry) => {
+            return <CVCard entry={entry} />;
+        })}
+    </ul>
+</section>
+<style>
+    .timeline {
+        display: flex;
+        flex-direction: column;
+        padding:0;
+    }
+    .timelineContainer h2{
+        font-size: var(--tl-title);
+        margin:0;
+        margin-bottom:8px;
+    }
+
+
+</style>

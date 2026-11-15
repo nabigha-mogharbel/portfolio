@@ -1,148 +1,95 @@
 ---
-import { ClientRouter } from "astro:transitions"
+import { ClientRouter } from "astro:transitions";
 
-import { SITE } from "../site-config"
+import { SITE } from "../site-config";
 
 interface Props {
-  title?: string
-  description?: string
-  author?: string
+  title?: string;
+  description?: string;
+  author?: string;
 }
 
-const {
-  title,
-  description ,
-  author = SITE.author,
-} = Astro.props
-
+const { title, description, author = SITE.author } = Astro.props;
 ---
 
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0, user-scalable=yes"
-  >
+  />
   <title>{SITE.author} | Portfolio </title>
-  <meta name="description" content={description}>
-    <meta name="title" content={title}>
+  <meta name="description" content={description} />
+  <meta name="title" content={title} />
 
-<meta name="author" content={author} />
-
+  <meta name="author" content={author} />
+  <script
+    async
+    src="https://www.googletagmanager.com/gtm.js?id=GTM-KCL7DXHT"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+  </script>
 
   <meta
     name="theme-color"
-    content="#15151f"
+    content="#14221c"
     media="(prefers-color-scheme: dark)"
-  >
+  />
   <meta
     name="theme-color"
-    content="#eff1f5"
+    content="#e3eee7"
     media="(prefers-color-scheme: light)"
-  >
-  <meta name="color-scheme" content="light dark">
+  />
+  <meta name="color-scheme" content="light dark" />
 
-  <meta name="HandheldFriendly" content="True">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content={SITE.title}>
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content={SITE.title} />
   <meta
     name="google-site-verification"
     content="naGJ6gfXvVpcn_XoNyE-uhXCSedW70roe6StBejwm2s"
-  >
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <link rel="sitemap" href="/sitemap-index.xml">
+  />
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="96x96"
+    href=`${import.meta.env.BASE_URL}/favicon-96x96.png`
+    `
+  />
+  <link rel="shortcut icon" href=`${import.meta.env.BASE_URL}/favicon.ico` ` />
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href=`${import.meta.env.BASE_URL}/apple-touch-icon.png`
+  />
+  <link rel="manifest" href=`${import.meta.env.BASE_URL}/site.webmanifest` />
+  <link rel="sitemap" href=`${import.meta.env.BASE_URL}/sitemap-index.xml` />
 
-<!-- <script is:inline>
-  (() => {
-    const savedTheme = localStorage.getItem("theme");
+  <script is:inline>
+    (() => {
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+        .matches
+        ? "dark"
+        : "light";
+      console.log("system", systemTheme);
+      let savedTheme = "";
+      if (localStorage.getItem("theme")) {
+        savedTheme = localStorage.getItem("theme");
+      } else {
+        localStorage.setItem("theme", systemTheme);
+        savedTheme = systemTheme;
+      }
 
-    const systemTheme = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches
-      ? "dark"
-      : "light";
-
-    document.documentElement.setAttribute(
-      "data-theme",
-      savedTheme || systemTheme
-    );
-  })();
-</script> -->
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
   <ClientRouter />
-  <!-- <script is:inline define:vars={{ siteLocale: SITE.locale.lang }}>
-    window.__SITE_LOCALE__ = siteLocale
-
-    function loadZoomAssets() {
-      if (!document.querySelector("link[data-medium-zoom-styles]")) {
-        const styles = document.createElement("link")
-        styles.rel = "stylesheet"
-        styles.href = "/styles/zoom.css"
-        styles.dataset.mediumZoomStyles = "true"
-        document.head.append(styles)
-      }
-
-      if (window.mediumZoom) return Promise.resolve()
-      if (window.__mediumZoomPromise) return window.__mediumZoomPromise
-
-      /* A rejected promise left in place would be awaited by every later
-         attempt, so one offline moment would disable zoom for the rest of the
-         session even after the network recovers. Clear it, and drop the dead
-         script tag, so the next navigation can retry. */
-      window.__mediumZoomPromise = new Promise((resolve, reject) => {
-        const script = document.createElement("script")
-        script.src =
-          "https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"
-        script.async = true
-        script.addEventListener("load", resolve, { once: true })
-        script.addEventListener(
-          "error",
-          () => {
-            script.remove()
-            reject(new Error("medium-zoom failed to load"))
-          },
-          { once: true },
-        )
-        document.head.append(script)
-      }).catch((error) => {
-        window.__mediumZoomPromise = null
-        throw error
-      })
-
-      return window.__mediumZoomPromise
-    }
-
-
-    const ZOOMABLE_IMAGES = "main img:not(a img):not([data-clickable] img)"
-
-    async function initializeImageZoom() {
-      const images = document.querySelectorAll(ZOOMABLE_IMAGES)
-      if (!images.length) return
-
-      try {
-        await loadZoomAssets()
-        window.__mediumZoomInstance?.detach()
-        window.__mediumZoomInstance = window.mediumZoom(images, {
-          margin: 24,
-          scrollOffset: 40,
-        })
-      } catch {
-        // Images remain fully usable if the optional enhancement cannot load.
-      }
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initializeImageZoom, {
-        once: true,
-      })
-    } else {
-      initializeImageZoom()
-    }
-    document.addEventListener("astro:after-swap", initializeImageZoom)
-  </script> -->
 </head>

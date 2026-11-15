@@ -60,6 +60,3 @@ ul,
 menu {
   list-style: none;
 }
-/* cell drawing colors and shapes */
-.ec{--bg:#e7eff1;--text:#22343b;--om:#2f7160;--peri:#efe8cf;--pg:#c7a43d;--im:#bf7436;--imd:#e1a56c;--cyto:#faf7ea;--dna:#2b4a9b;--dna2:#e2812a;--nuc:#dbe3f5;--rl:#8658a6;--rs:#bb90d3;--prot:#a8cfc3;--prots:#3f8d78;--enz:#6db8a4;--mrna:#d4658b;--glc:#58bfae;--glcs:#1f7f72;--atp:#f4b82f;--atps:#b98210;--hp:#e0564d;--nadh:#4d7fd2;--etc:#6f93cf;--etcs:#3c5f9c;--syn:#eea04a;--syns:#b96a1b;--pts:#9879c9;--ptss:#6a4aa0;--porin:#7fb3a3;--flag:#5c7a6e;--pili:#7a9488;--ftsz:#d94f8a;--rot:#5a3a14;--q:#c3c7bf;--qs:#868d83;--ace:#9cc94a;--aces:#5f8a1c}
-@media (prefers-color-scheme: dark){.ec{--bg:#10202a;--text:#d8e6ea;--om:#6fc7aa;--peri:#2e3524;--pg:#d9bc50;--im:#e49a5a;--imd:#b87038;--cyto:#1c2822;--dna:#8fb2ff;--dna2:#ffa24a;--nuc:#2a3a5f;--rl:#b690d6;--rs:#d8bdee;--prot:#35594f;--prots:#79cdb6;--enz:#3f8a78;--mrna:#ff86a8;--glc:#4fcdb9;--glcs:#97efe0;--atp:#ffc94d;--atps:#ffe08f;--hp:#ff7a6e;--nadh:#7aa5ff;--etc:#3f5f9d;--etcs:#8fb2f0;--syn:#d98730;--syns:#ffc27a;--pts:#7a5fb5;--ptss:#c0a6f0;--porin:#3f7f6d;--flag:#9ab9ac;--pili:#8fae9f;--ftsz:#ff6aa8;--rot:#ffe6c2;--q:#4a524d;--qs:#97a39b;--ace:#a9d95b;--aces:#e2f6a8}}

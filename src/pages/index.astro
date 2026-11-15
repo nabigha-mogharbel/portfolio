@@ -142,11 +142,15 @@ const interests = PROFILE.interests;
   </section>
 </Layout>
 <script>
+
   document.addEventListener("astro:page-load", () => {
+        const pauseButton =
+      document.querySelector<HTMLButtonElement>("#toggle");
+
+    if (!pauseButton) return;
     const cells = Array.from(
       document.querySelectorAll<SVGSVGElement>("svg.cell"),
     );
-    const button = document.getElementById("toggle");
     const onScreen = new Set();
     let userPaused = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -157,11 +161,11 @@ const interests = PROFILE.interests;
         if (!userPaused && onScreen.has(svg)) svg!.unpauseAnimations();
         else svg!.pauseAnimations();
       });
-      button!.textContent = userPaused ? "Play animation" : "Pause animation";
-      button!.setAttribute("aria-pressed", String(userPaused));
+      pauseButton!.textContent = userPaused ? "Play animation" : "Pause animation";
+      pauseButton!.setAttribute("aria-pressed", String(userPaused));
     }
 
-    button!.addEventListener("click", () => {
+    pauseButton!.addEventListener("click", () => {
       userPaused = !userPaused;
       apply();
     });

@@ -5,21 +5,29 @@ import Icn_theme from "../components/Icn_theme.astro";
 
 <header>
   <div class="wrap header-row">
-    <a class="brand" href="/">
+    <a class="brand" href={`${import.meta.env.BASE_URL}/`}>
       {SITE.author}
     </a>
     <nav aria-label="Primary">
       <a
-        href="/publications"
+        href={`${import.meta.env.BASE_URL}/publications/`}
         aria-current={
-          Astro.url.pathname === "/publications" ? "page" : undefined
+          Astro.url.pathname.replace(/\/$/, "") ===
+          `${import.meta.env.BASE_URL.replace(/\/$/, "")}/publications`
+            ? "page"
+            : undefined
         }
       >
         Publications
       </a>
       <a
-        href="/cv"
-        aria-current={Astro.url.pathname === "/cv" ? "page" : undefined}
+        href={`${import.meta.env.BASE_URL}/cv/`}
+        aria-current={
+          Astro.url.pathname.replace(/\/$/, "") ===
+          `${import.meta.env.BASE_URL.replace(/\/$/, "")}/cv`
+            ? "page"
+            : undefined
+        }
       >
         CV
       </a>
@@ -31,16 +39,12 @@ import Icn_theme from "../components/Icn_theme.astro";
 </header>
 
 <style>
-
-
-
   a[aria-current="page"] {
     color: var(--accent);
     font-weight: 700;
-
   }
 
-  #theme-toggle{
+  #theme-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -49,8 +53,7 @@ import Icn_theme from "../components/Icn_theme.astro";
     cursor: pointer;
   }
 
-
-.header-row {
+  .header-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -58,40 +61,38 @@ import Icn_theme from "../components/Icn_theme.astro";
     padding-top: 22px;
     padding-bottom: 22px;
     border-bottom: 1px solid var(--rule);
+  }
 
-}
-
-.brand {
+  .brand {
     font: 700 1.05rem var(--font-head);
     text-decoration: none;
     letter-spacing: -0.01em;
-}
+  }
 
-nav {
+  nav {
     display: flex;
     gap: 22px;
     font: 500 0.95rem var(--font-head);
-}
+  }
 
-nav a {
+  nav a {
     text-decoration: none;
     color: var(--muted);
-}
+  }
 
-nav a:hover {
+  nav a:hover {
     color: var(--ink);
-}
-#toggle-theme {
+  }
+  #toggle-theme {
     color: var(--ink);
     background: transparent;
     border: none;
     cursor: pointer;
-}
+  }
 
-#toggle-theme:hover {
+  #toggle-theme:hover {
     color: var(--accent);
-}
-  
+  }
 </style>
 <script>
   function initThemeToggle() {

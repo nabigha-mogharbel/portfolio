@@ -1,24 +1,30 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import {PROFILE,defsMarkup,conditions,cellInner,legend,portraitHtml} from "../site-config"
-const interests = PROFILE.interests
+import {
+  PROFILE,
+  defsMarkup,
+  conditions,
+  cellInner,
+  legend,
+  portraitHtml,
+} from "../site-config";
+const interests = PROFILE.interests;
 
 // ---------------------------------------------------------------------------
 // The two cell drawings (glucose, acetate). Plain SVG strings built here so
 // both cells share one set of shapes. Edit the numbers to retune the animation.
 // ---------------------------------------------------------------------------
-
 ---
 
 <Layout title="Experience" description="Resume">
   <svg
-  class="ec sprite"
-  width="0"
-  height="0"
-  aria-hidden="true"
-  focusable="false"
-  set:html={defsMarkup}
-/>
+    class="ec sprite"
+    width="0"
+    height="0"
+    aria-hidden="true"
+    focusable="false"
+    set:html={defsMarkup}
+  />
   <section class="hero" id="top" aria-labelledby="headline">
     <div class="compare">
       {conditions.map((c) => (
@@ -103,22 +109,20 @@ const interests = PROFILE.interests
       </figure>
       <div class="about-text">
         <p>
-          Im an interdisplinary biology researcher with previous work in a
+          Im an interdisciplinary biology researcher with previous work in a
           microbiology and metabolic engineering. I studied how bacteria, mostly{" "}
           <i>E. coli</i>, divide a limited proteome between growing and
           everything else and built growth models on the Scott proteome
           allocation framework and check them at the bench.
         </p>
         <p>
-          Between experiments I write Python to analyse and plot data, and Im
-          learning genomics by building a Snakemake pipeline for genome assembly
-          and comparative genomics. I like figures and presentations that
-          explain the science instead of decorating it.
+          Between experiments I enjoy building analysis pilelines. I enjoy
+          interdisciplinary environment and exchnaging ideas with
+          researchers from different background.
         </p>
       </div>
     </div>
   </section>
-
 
   <section class="block" id="interests" aria-labelledby="interests-h">
     <h2 id="interests-h">

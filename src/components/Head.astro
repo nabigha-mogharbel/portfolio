@@ -79,7 +79,6 @@ const { title, description, author = SITE.author } = Astro.props;
         .matches
         ? "dark"
         : "light";
-      console.log("system", systemTheme);
       let savedTheme = "";
       if (localStorage.getItem("theme")) {
         savedTheme = localStorage.getItem("theme");

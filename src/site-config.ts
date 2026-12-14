@@ -1,7 +1,7 @@
 export const SITE = {
-  title: "Nabigha MOGHARBEL",
+  title: "Nabigha Mogharbel",
   href: "https://nabigha-mogharbel.github.io/portfolio/",
-  author: "Nabigha MOGHARBEL",
+  author: "Nabigha Mogharbel",
   dir: "ltr",
   locale: {
     lang: "en-US",
@@ -28,28 +28,28 @@ export const PROFILE = {
   name: SITE.title,
   interests: [
     {
-      title: "Modeling and system biology of bacterial growth",
+      title: "Modeling and Systems Biology of Bacterial Growth",
       text: '"All models are wrong, but some are useful." - George Box',
     },
     {
-      title: "Microbiology and biotechnology",
-      text: "Production of heterologous proteins and balancing between production and bacterial growth.",
+      title: "Microbiology and Biotechnology",
+      text: "Production of heterologous proteins and balancing protein production with bacterial growth.",
     },
     {
-      title: "Structural biology and proteomics",
-      text: "Findings on the systems level lead us to investigate at the molecular and structural levels.",
+      title: "Structural Biology and Proteomics",
+      text: "Findings at the systems level lead to investigations at the molecular and structural levels.",
     },
     {
-      title: "Design and presentation",
-      text: "Figures and slides that explain the science, with some care for how they look.",
+      title: "Design and Presentation",
+      text: "Figures and slides that explain science clearly, with attention to visual presentation.",
     },
     {
       title: "Programming",
-      text: "Tools and software for analysis, interactive plots and pipelines.",
+      text: "Full-stack web development, software development, AI, and small tools that help the people around me and the wider community.",
     },
     {
-      title: "Genomics and evolution",
-      text: "Comparative genomics and molecular evolution, currently through a Snakemake project.",
+      title: "Bioinformatics",
+      text: "Data analysis, comparative genomics, molecular evolution, and omics data analysis.",
     },
   ]
 }

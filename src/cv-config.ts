@@ -57,7 +57,7 @@ export const experiences: CV[] = [
   {
     id: "microcosme-m2-2026",
     category: "research",
-    title: "Research Internship - Systems Biology",
+    title: "Internship - Systems Biology",
     orgs: ["MICROCOSME-INRIA", "BIOP-LIPhy"],
     orgUrls: [
       "https://team.inria.fr/microcosme/",
@@ -70,7 +70,7 @@ export const experiences: CV[] = [
   {
     id: "microcosme-m1-2025",
     category: "research",
-    title: "Research internship - Systems Biology",
+    title: "Internship - Systems Biology",
     orgs: ["MICROCOSME-INRIA"],
     orgUrls: ["https://team.inria.fr/microcosme/"],
     startDate: "2025-04",
@@ -80,7 +80,7 @@ export const experiences: CV[] = [
   {
     id: "epsp-timc-m1-2025",
     category: "research",
-    title: "Research Intern - Data Analysis & Machine Learning",
+    title: "Internship - Data Analysis & Machine Learning",
     orgs: ["EPSP-TIMC"],
     orgUrls: [
       "https://www.timc.fr/axes-recherche/equipes-recherche/epsp/",

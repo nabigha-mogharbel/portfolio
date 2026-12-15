@@ -13,7 +13,6 @@ export const SITE = {
     },
   },
 
-
   favicon: "/favicon.ico",
   prerender: true,
   npmCDN: "https://cdn.jsdelivr.net/npm",
@@ -24,9 +23,7 @@ export const SITE = {
   },
 }
 
-export const PROFILE = {
-  name: SITE.title,
-  interests: [
+export const Interests = [
     {
       title: "Modeling and Systems Biology of Bacterial Growth",
       text: '"All models are wrong, but some are useful." - George Box',
@@ -52,12 +49,29 @@ export const PROFILE = {
       text: "Data analysis, comparative genomics, molecular evolution, and omics data analysis.",
     },
   ]
-}
-
-export const NAV_LINKS = [
-  { href: `/publications`, label: "Publications" },
-  { href: `/lifeJourney`, label: "Life Journey" },
-]
+export const About = [
+    {
+      title: "Biology",
+      text: `I\'m an interdisciplinary biology researcher with a solid background
+            in molecular biology and previous experience in microbiology and
+            metabolic engineering. I studied how bacteria, allocate their limited proteome between growth and other cellular
+            activities, based on Scott\'s resource allocation framework.`,
+    },
+    {
+      title: "Programming",
+      text: `I'm a computer geek, and I started teaching myself programming in
+            2018, back when debugging meant searching Stack Overflow because
+            Claude AI wasn't a thing. Quite often, my problem-solving strategy
+            ends up being to build a small piece of software (yes, I'm that type
+            of person).`,
+    },
+    {
+      title: "Everything in between",
+      text: `Between experiments, I enjoy building analysis pipelines. I also
+            enjoy interdisciplinary environments and exchanging ideas with
+            researchers from different backgrounds.`,
+    },
+  ]
 
 
 

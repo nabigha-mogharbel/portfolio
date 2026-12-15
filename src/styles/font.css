@@ -7,6 +7,18 @@
   --card-title: 1.25rem;
   --keyword: 0.75rem;
   --abstract: 0.9rem;
-  --font-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-brand: monospace;
+  --font-primary: sans-serif;
+}
+@font-face {
+  font-family: 'philosopher';
+  src: url('/public/Philosopher/Philosopher-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'philosopher';
+  src: url('/public/Philosopher/Philosopher-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
 }

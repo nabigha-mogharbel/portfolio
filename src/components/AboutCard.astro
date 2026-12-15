@@ -1,0 +1,23 @@
+---
+interface Entry {
+    title: string;
+    text: string;
+}
+
+const { entry } = Astro.props;
+---
+
+<li>
+    <h3>{entry.title}</h3>
+    <p>{entry.text}</p>
+</li>
+<style>
+    h3 {
+        margin: 0 0 4px;
+        font: 600 1.02rem var(--font-primary);
+    }
+    p {
+        margin: 0;
+        color: var(--muted);
+    }
+</style>

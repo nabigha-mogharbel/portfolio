@@ -1,0 +1,25 @@
+---
+import { Interests } from "../site-config";
+import AboutCard from "./AboutCard.astro";
+---
+
+<ul id="grid-interest">
+    {Interests.map((i) => (
+        <AboutCard entry={i}/>
+    ))}
+</ul>
+<style>
+      #grid-interest {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px 36px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 760px) {
+    #grid-interest {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-import { portraitHtml, brand } from "../site-config";
+import { portraitHtml } from "../site-config";
 ---
 
     <figure class="portrait">
@@ -58,11 +58,8 @@ import { portraitHtml, brand } from "../site-config";
 
     .name-grid {
         display: grid;
-        --size: clamp(1.2rem, 4vw, 4rem);
-        
-        display: grid;
+        --size: clamp(1.2rem, 4vw, 4rem);        
         grid-template-columns: repeat(11, calc(var(--size) * 1));
-        /* grid-rows: calc(var(--size) * 1.1); */
         font-size: var(--size);
         font-family:var(--font-brand);
         font-weight: 700;
@@ -79,15 +76,14 @@ import { portraitHtml, brand } from "../site-config";
     }
     .name-grid span {
         display: grid;
-        place-items: center; /* centers each glyph in its cell */
+        place-items: center
     }
 
-    /* the shared "gha" */
     .name-grid .hit {
         color: var(--accent);
     }
 
-    /* filler dashes */
+
     .name-grid .gap {
         font-weight: 400;
     }
@@ -112,7 +108,6 @@ import { portraitHtml, brand } from "../site-config";
         aspect-ratio: 200 / 222.4;
         border-radius: 16px;
         overflow: hidden;
-        color: var(--accent);
     }
     .portrait img,
     .portrait svg {
@@ -121,30 +116,3 @@ import { portraitHtml, brand } from "../site-config";
     }
 
 </style>
-<script>
-    // function fitText(element) {
-    // const parent = document.querySelector("#about");
-    // const availableHeight = 220;
-    // const availableWidth = parent!.clientWidth - 200.0 - 64.0;
-
-    // let fontSize = 10;
-    // element.style.fontSize = `${fontSize}px`;
-
-    // while (element.scrollHeight < availableHeight && element.scrollWidth < availableWidth) {
-    //     fontSize++;
-    //     element.style.fontSize = `${fontSize}px`;
-    // }
-
-    // element.style.fontSize = `${fontSize - 1}px`;
-    // console.log(`Fitted text to ${fontSize - 1}px parent width: ${parent!.clientWidth}, available width: ${availableWidth}, available height: ${availableHeight}`);
-    // }
-
-    // // Initialize
-    // document.querySelectorAll('.fit-text').forEach(element => {
-    //     const observer = new ResizeObserver(() => fitText(element));
-
-    //     observer.observe(element.parentElement);
-
-    //     document.fonts.ready.then(() => fitText(element));
-    // });
-</script>

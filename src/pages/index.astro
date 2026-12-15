@@ -1,14 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import {
-  Interests,
-  defsMarkup,
-  conditions,
-  cellInner,
-  legend,
-  About,
-} from "../site-config";
 import Hero from "../components/Hero.astro";
+import AboutMe from "../components/AboutMe.astro";
+import ResourceModel from "../components/ResourceModel.astro";
+import Interests from "../components/Interests.astro"
 ---
 
 <Layout
@@ -26,14 +21,7 @@ import Hero from "../components/Hero.astro";
       </span>
       About me
     </h2>
-    <ul class="interests">
-      {About.map((a) => (
-        <li>
-          <h3>{a.title}</h3>
-          <p>{a.text}</p>
-        </li>
-      ))}
-    </ul>
+    <AboutMe/>
   </section>
 
   <section aria-labelledby="resource-allocation-h">
@@ -43,97 +31,17 @@ import Hero from "../components/Hero.astro";
       </span>
       Resource allocation model
     </h2>
-      <div class="figcap">
-      <span>
-        The same cell on two carbon sources. On acetate it grows about three times
-        slower, makes fewer ribosomes and more metabolic enzymes. Proportions are
-        schematic.
-      </span>
-      <button id="toggle" type="button" aria-pressed="false">
-        Pause animation
-      </button>
-    </div>
-    <svg
-      class="ec sprite"
-      width="0"
-      height="0"
-      aria-hidden="true"
-      focusable="false"
-      set:html={defsMarkup}
-    />
-    <div class="compare">
-      {conditions.map((c) => (
-        <article class="card">
-          <div class="card-head">
-            <h2>{c.name}</h2>
-          </div>
-          <svg
-            class="ec cell"
-            viewBox="196 58 368 254"
-            role="img"
-            aria-label={c.label}
-            set:html={cellInner(c.kind)}
-          />
-          <div class="stats">
-            <div>
-              <span class="lab">Proteome allocation:</span>
-              <div
-                class="bar"
-                role="img"
-                aria-label="Proteome sectors: ribosomal, metabolic, housekeeping"
-              >
-                <span class="r" style={`--w:${c.alloc[0]}`}>
-                  R
-                </span>
-                <span class="p" style={`--w:${c.alloc[1]}`}>
-                  P
-                </span>
-                <span class="q" style={`--w:${c.alloc[2]}`}>
-                  Q
-                </span>
-              </div>
-            </div>
-            <dl class="rates">
-              <div>
-                <dt>Growth rate = </dt>
-                <dd>{c.mu}/h</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <ul class="legend">
-      {legend.map((l) => (
-        <li>
-          <svg
-            class="ec"
-            viewBox="-9 -9 18 18"
-            aria-hidden="true"
-            set:html={l.icon}
-          />
-          {l.label}
-        </li>
-      ))}
-    </ul>
+    <ResourceModel />
   </section>
 
   <section class="block" id="interests" aria-labelledby="interests-h">
     <h2 id="interests-h">
       <span class="panel" aria-hidden="true">
-        B
+      C
       </span>
       Interests
     </h2>
-    <ul class="interests">
-      {Interests.map((i) => (
-        <li>
-          <h3>{i.title}</h3>
-          <p>{i.text}</p>
-        </li>
-      ))}
-    </ul>
+<Interests />
   </section>
 </Layout>
 <script>
@@ -177,18 +85,8 @@ import Hero from "../components/Hero.astro";
   // Pause the animations on request, for reduced-motion visitors, and while the cells are off screen.
 </script>
 <style>
-  .sprite {
-    position: absolute;
-    width: 0;
-    height: 0;
-  }
-  .hero {
-    padding: 28px 0 56px;
-  }
-  .hero-text {
-    max-width: 42em;
-    margin-bottom: 26px;
-  }
+
+
   section{
     padding: 44px 0;
     border-top: 1px solid var(--rule);
@@ -211,190 +109,7 @@ import Hero from "../components/Hero.astro";
     }
 
 }
-  .eyebrow {
-    margin: 0 0 14px;
-    font: 500 0.9rem var(--font-brand);
-    color: var(--accent);
-    letter-spacing: 0.01em;
-  }
-  .hero h1 {
-    margin: 0 0 16px;
-    font: 700 clamp(2.1rem, 5.4vw, 3.5rem)/1.04 var(--font-brand);
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-
-  .lede {
-    margin: 0;
-    max-width: 36em;
-    color: var(--muted);
-  }
-  .compare {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  @media (max-width: 760px) {
-    .compare {
-      grid-template-columns: 1fr;
-    }
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 16px 18px 18px;
-    border-radius: 14px;
-    background: var(--card);
-  }
-  .card-head {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-  .card-head h2 {
-    margin: 0;
-    font: 700 1.2rem var(--font-brand);
-    letter-spacing: -0.01em;
-  }
-  .card-head span {
-    color: var(--muted);
-    font: 500 0.9rem var(--font-brand);
-  }
-  .card svg.cell {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .stats {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 8px 22px;
-    align-items: start;
-    font-size: 0.92rem;
-    line-height: 1.45;
-  }
-  .lab {
-    display: block;
-    margin-bottom: 5px;
-    color: var(--muted);
-    font: 500 0.78rem var(--font-brand);
-  }
-  .bar {
-    display: flex;
-    height: 22px;
-    gap: 1px;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .bar span {
-    flex: var(--w) 1 0;
-    display: grid;
-    place-items: center;
-    min-width: 0;
-    font: 700 0.72rem var(--font-brand);
-  }
-  .bar .r {
-    background: var(--c-r);
-    color: var(--card);
-  }
-  .bar .p {
-    background: var(--c-p);
-    color: var(--ink);
-  }
-  .bar .q {
-    background: var(--c-q);
-    color: var(--ink);
-  }
-  .rates {
-    margin: 0;
-    display: grid;
-    gap: 4px;
-  }
-  .rates div {
-    display: flex;
-    justify-content: end;
-    gap: 10px;
-  }
-  .rates dt {
-    font-family: var(--font-brand);
-    color: var(--muted);
-  }
-  .rates dd {
-    font-family: var(--font-brand);
-    margin: 0;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  @media (max-width: 760px) {
-    .stats {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .note {
-    grid-column: 1 / -1;
-    margin: 0;
-    color: var(--muted);
-  }
-
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 22px;
-    list-style: none;
-    margin: 18px 0 0;
-    padding: 0;
-    font: 500 0.82rem var(--font-brand);
-    color: var(--muted);
-  }
-  .legend li {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .legend svg {
-    width: 18px;
-    height: 18px;
-    flex: none;
-  }
-  .figcap {
-    display: flex;
-    /* flex-wrap: wrap; */
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px 18px;
-    margin-top: 16px;
-    margin-bottom: 16px;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .figcap span {
-    max-width: min(44rem, calc(100vw - 48px - 18px - 160px));
-  }
-  @media (max-width: 760px) {
-    .figcap {
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-    .figcap span {
-      max-width: 100%;
-    }
-  }
-  #toggle {
-    font: 500 0.85rem var(--font-brand);
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 14px;
-    cursor: pointer;
-  }
-  #toggle:hover {
-    border-color: var(--accent);
-  }
-
+ 
   section.block {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -409,9 +124,7 @@ import Hero from "../components/Hero.astro";
     font: 700 1.1rem var(--font-brand);
     letter-spacing: -0.01em;
   }
-  #about{
 
-  }
   .panel {
     display: inline-grid;
     place-items: center;
@@ -428,195 +141,6 @@ import Hero from "../components/Hero.astro";
     }
   }
 
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-    gap: 12px 28px;
-    max-width: 40em;
-    margin: 22px 0 0;
-  }
-  .facts dt {
-    color: var(--muted);
-    font: 500 0.78rem var(--font-brand);
-  }
-  .facts dd {
-    margin: 0;
-    font-weight: 600;
-  }
 
-  .skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: 16px;
-  }
-  .skill {
-    padding: 16px 18px 18px;
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-  }
-  .skill h3 {
-    margin: 0;
-    font: 700 1.02rem var(--font-brand);
-  }
-  .skill-note {
-    margin: 2px 0 12px;
-    color: var(--muted);
-    font-size: 0.88rem;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .chips li {
-    padding: 3px 10px;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    font: 500 0.82rem var(--font-brand);
-  }
+</style>
 
-  .interests {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px 36px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  @media (min-width: 760px) {
-    .interests {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  .interests h3 {
-    margin: 0 0 4px;
-    font: 600 1.02rem var(--font-primary);
-  }
-  .interests p {
-    margin: 0;
-    color: var(--muted);
-  }
-</style>
-<style is:global>
-  .e-om {
-    fill: var(--peri);
-    stroke: var(--om);
-  }
-  .e-pg {
-    fill: none;
-    stroke: var(--pg);
-  }
-  .e-im {
-    fill: var(--cyto);
-    stroke: var(--im);
-  }
-  .e-imd {
-    fill: none;
-    stroke: var(--imd);
-    stroke-linecap: round;
-  }
-  .e-dna {
-    fill: none;
-    stroke: var(--dna);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .e-new {
-    stroke: var(--dna2);
-  }
-  .e-nuc {
-    fill: var(--nuc);
-  }
-  .e-rl {
-    fill: var(--rl);
-  }
-  .e-rs {
-    fill: var(--rs);
-  }
-  .e-q {
-    fill: var(--q);
-    stroke: var(--qs);
-    stroke-width: 0.6;
-  }
-  .e-enz {
-    fill: var(--enz);
-    stroke: var(--prots);
-    stroke-width: 0.7;
-  }
-  .e-mrna {
-    fill: none;
-    stroke: var(--mrna);
-    stroke-width: 1.2;
-    stroke-linecap: round;
-  }
-  .e-nas {
-    fill: none;
-    stroke: var(--prots);
-    stroke-width: 2;
-  }
-  .e-glc {
-    fill: var(--glc);
-    stroke: var(--glcs);
-  }
-  .e-ace {
-    fill: var(--ace);
-    stroke: var(--aces);
-    stroke-width: 0.8;
-  }
-  .e-atp {
-    fill: var(--atp);
-    stroke: var(--atps);
-    stroke-width: 0.8;
-  }
-  .e-hp {
-    fill: var(--hp);
-  }
-  .e-nadh {
-    fill: var(--nadh);
-  }
-  .e-etc {
-    fill: var(--etc);
-    stroke: var(--etcs);
-    stroke-width: 0.8;
-  }
-  .e-syn {
-    fill: var(--syn);
-    stroke: var(--syns);
-    stroke-width: 0.8;
-  }
-  .e-pts {
-    fill: var(--pts);
-    stroke: var(--ptss);
-    stroke-width: 0.8;
-  }
-  .e-actp {
-    fill: var(--ace);
-    stroke: var(--aces);
-    stroke-width: 0.8;
-  }
-  .e-porin {
-    fill: var(--porin);
-    stroke: var(--om);
-    stroke-width: 0.8;
-  }
-  .e-rot {
-    stroke: var(--rot);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-  }
-  .e-flag {
-    fill: none;
-    stroke: var(--flag);
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-  .e-pili {
-    fill: none;
-    stroke: var(--pili);
-    stroke-width: 1;
-    stroke-linecap: round;
-  }
-</style>

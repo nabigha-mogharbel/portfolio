@@ -1,0 +1,34 @@
+---
+import { About } from "../site-config";
+import AboutCard from "./AboutCard.astro";
+---
+
+<ul id="grid-about">
+    {About.map((a) => (
+        <AboutCard entry={a} />
+    ))}
+</ul>
+<style>
+    #grid-about {
+        margin: 0;
+        padding: 0;
+    }
+    @media (min-width: 761px) {
+        #grid-about {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, auto);
+            gap: 22px 36px;
+        }
+        #grid-about :global(li:nth-child(3)) {
+            grid-column: 1 / 3;
+        }
+    }
+    @media (max-width: 760px) {
+        #grid-about {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+    }
+</style>

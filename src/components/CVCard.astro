@@ -20,7 +20,7 @@ const { entry } = Astro.props;
                     <time datetime="2026-02-01T00:00:00Z">
                         {entry.startDate}
                     </time>
-                    <span aria-hidden="true"> – </span>
+                    <span aria-hidden="true"> - </span>
                     <time datetime="2026-07-01T00:00:00Z">{entry.endDate}</time>
                 </span>
             </span>
@@ -40,7 +40,7 @@ const { entry } = Astro.props;
     {idx < entry.orgs.length - 1 && ", "}
   </>
 ))}
-            <span aria-hidden="true"> – </span>
+            <span aria-hidden="true"> - </span>
             <span class="experience-location">{entry.location}</span>
         </p>
     </div>

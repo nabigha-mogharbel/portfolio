@@ -37,7 +37,7 @@
 main {
 
     flex-grow: 1;
-    font: 400 1.0625rem/1.65 var(--font-body);
+    font: 400 1.0625rem/1.65 var(--font-primary);
 
 
 }

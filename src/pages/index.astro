@@ -1,35 +1,71 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import {
-  PROFILE,
+  Interests,
   defsMarkup,
   conditions,
   cellInner,
   legend,
-  portraitHtml,
+  About,
 } from "../site-config";
-const interests = PROFILE.interests;
+import Hero from "../components/Hero.astro";
 ---
 
 <Layout
   title="Nabigha MOGHARBEL | Portfolio"
   description="Researcher in interdisciplinary biology."
 >
-  <svg
-    class="ec sprite"
-    width="0"
-    height="0"
-    aria-hidden="true"
-    focusable="false"
-    set:html={defsMarkup}
-  />
-  <section class="hero" id="top" aria-labelledby="headline">
+<section id="hero">
+    <Hero />
+
+</section>
+  <section class="block" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">
+      <span class="panel" aria-hidden="true">
+        A
+      </span>
+      About me
+    </h2>
+    <ul class="interests">
+      {About.map((a) => (
+        <li>
+          <h3>{a.title}</h3>
+          <p>{a.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="resource-allocation-h">
+        <h2 id="resource-h">
+      <span class="panel" aria-hidden="true">
+        B
+      </span>
+      Resource allocation model
+    </h2>
+      <div class="figcap">
+      <span>
+        The same cell on two carbon sources. On acetate it grows about three times
+        slower, makes fewer ribosomes and more metabolic enzymes. Proportions are
+        schematic.
+      </span>
+      <button id="toggle" type="button" aria-pressed="false">
+        Pause animation
+      </button>
+    </div>
+    <svg
+      class="ec sprite"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+      set:html={defsMarkup}
+    />
     <div class="compare">
       {conditions.map((c) => (
         <article class="card">
           <div class="card-head">
             <h2>{c.name}</h2>
-            <span>{c.speed}</span>
           </div>
           <svg
             class="ec cell"
@@ -40,7 +76,7 @@ const interests = PROFILE.interests;
           />
           <div class="stats">
             <div>
-              <span class="lab">Proteome allocation</span>
+              <span class="lab">Proteome allocation:</span>
               <div
                 class="bar"
                 role="img"
@@ -59,7 +95,7 @@ const interests = PROFILE.interests;
             </div>
             <dl class="rates">
               <div>
-                <dt>Growth rate &#x3BC</dt>
+                <dt>Growth rate = </dt>
                 <dd>{c.mu}/h</dd>
               </div>
             </dl>
@@ -81,52 +117,6 @@ const interests = PROFILE.interests;
         </li>
       ))}
     </ul>
-
-    <div class="figcap">
-      <span>
-        The same cell on two carbon sources. On acetate it grows about three
-        times slower, makes fewer ribosomes and more metabolic enzymes.
-        Proportions are schematic.
-      </span>
-      <button id="toggle" type="button" aria-pressed="false">
-        Pause animation
-      </button>
-    </div>
-  </section>
-
-  <section class="block" id="about" aria-labelledby="about-h">
-    <h2 id="about-h">
-      <span class="panel" aria-hidden="true">
-        A
-      </span>
-      About
-    </h2>
-    <div class="about">
-      <figure class="portrait">
-        <Fragment set:html={portraitHtml} />
-      </figure>
-      <div class="about-text">
-        <p>
-          I'm an interdisciplinary biology researcher with a solid background in molecular biology
-          and previous experience in microbiology and metabolic engineering.
-          I studied how bacteria, mostly <i>E. coli</i>, allocate their limited proteome
-          between growth and other cellular activities, based on Scott's resource allocation framework.
-        </p>
-
-        <p>
-          I'm a computer geek, and I started teaching myself programming in 2018,
-          back when debugging meant searching Stack Overflow because Claude AI wasn't a thing.
-          Quite often, my problem-solving strategy ends up being to build a small piece of software
-          (yes, I'm that type of person).
-        </p>
-
-        <p>
-          Between experiments, I enjoy building analysis pipelines.
-          I also enjoy interdisciplinary environments and exchanging ideas with researchers
-          from different backgrounds.
-        </p>
-      </div>
-    </div>
   </section>
 
   <section class="block" id="interests" aria-labelledby="interests-h">
@@ -137,7 +127,7 @@ const interests = PROFILE.interests;
       Interests
     </h2>
     <ul class="interests">
-      {interests.map((i) => (
+      {Interests.map((i) => (
         <li>
           <h3>{i.title}</h3>
           <p>{i.text}</p>
@@ -199,18 +189,41 @@ const interests = PROFILE.interests;
     max-width: 42em;
     margin-bottom: 26px;
   }
+  section{
+    padding: 44px 0;
+    border-top: 1px solid var(--rule);
+
+  }
+  #hero {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+    border: none;
+}
+    @media (max-width: 760px) {
+    #hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+}
   .eyebrow {
     margin: 0 0 14px;
-    font: 500 0.9rem var(--font-head);
+    font: 500 0.9rem var(--font-brand);
     color: var(--accent);
     letter-spacing: 0.01em;
   }
   .hero h1 {
     margin: 0 0 16px;
-    font: 700 clamp(2.1rem, 5.4vw, 3.5rem)/1.04 var(--font-head);
+    font: 700 clamp(2.1rem, 5.4vw, 3.5rem)/1.04 var(--font-brand);
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
+
   .lede {
     margin: 0;
     max-width: 36em;
@@ -241,12 +254,12 @@ const interests = PROFILE.interests;
   }
   .card-head h2 {
     margin: 0;
-    font: 700 1.2rem var(--font-head);
+    font: 700 1.2rem var(--font-brand);
     letter-spacing: -0.01em;
   }
   .card-head span {
     color: var(--muted);
-    font: 500 0.9rem var(--font-head);
+    font: 500 0.9rem var(--font-brand);
   }
   .card svg.cell {
     display: block;
@@ -265,7 +278,7 @@ const interests = PROFILE.interests;
     display: block;
     margin-bottom: 5px;
     color: var(--muted);
-    font: 500 0.78rem var(--font-head);
+    font: 500 0.78rem var(--font-brand);
   }
   .bar {
     display: flex;
@@ -279,7 +292,7 @@ const interests = PROFILE.interests;
     display: grid;
     place-items: center;
     min-width: 0;
-    font: 700 0.72rem var(--font-head);
+    font: 700 0.72rem var(--font-brand);
   }
   .bar .r {
     background: var(--c-r);
@@ -300,18 +313,20 @@ const interests = PROFILE.interests;
   }
   .rates div {
     display: flex;
-    justify-content: space-between;
+    justify-content: end;
     gap: 10px;
   }
   .rates dt {
+    font-family: var(--font-brand);
     color: var(--muted);
   }
   .rates dd {
+    font-family: var(--font-brand);
     margin: 0;
     font-weight: 600;
     white-space: nowrap;
   }
-  @media (max-width: 520px) {
+  @media (max-width: 760px) {
     .stats {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -330,7 +345,7 @@ const interests = PROFILE.interests;
     list-style: none;
     margin: 18px 0 0;
     padding: 0;
-    font: 500 0.82rem var(--font-head);
+    font: 500 0.82rem var(--font-brand);
     color: var(--muted);
   }
   .legend li {
@@ -345,19 +360,30 @@ const interests = PROFILE.interests;
   }
   .figcap {
     display: flex;
-    flex-wrap: wrap;
+    /* flex-wrap: wrap; */
     align-items: center;
     justify-content: space-between;
     gap: 10px 18px;
     margin-top: 16px;
+    margin-bottom: 16px;
     font-size: 0.9rem;
     color: var(--muted);
   }
   .figcap span {
-    max-width: 44em;
+    max-width: min(44rem, calc(100vw - 48px - 18px - 160px));
+  }
+  @media (max-width: 760px) {
+    .figcap {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .figcap span {
+      max-width: 100%;
+    }
   }
   #toggle {
-    font: 500 0.85rem var(--font-head);
+    font: 500 0.85rem var(--font-brand);
     color: var(--ink);
     background: transparent;
     border: 1px solid var(--line);
@@ -373,17 +399,18 @@ const interests = PROFILE.interests;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 18px 48px;
-    padding: 44px 0;
-    border-top: 1px solid var(--rule);
   }
-  section.block h2 {
+  section h2 {
     display: flex;
     align-items: center;
     align-self: start;
     gap: 0.55em;
     margin: 0;
-    font: 700 1.1rem var(--font-head);
+    font: 700 1.1rem var(--font-brand);
     letter-spacing: -0.01em;
+  }
+  #about{
+
   }
   .panel {
     display: inline-grid;
@@ -393,42 +420,14 @@ const interests = PROFILE.interests;
     border: 1px solid var(--line);
     border-radius: 4px;
     color: var(--accent);
-    font: 700 0.75rem var(--font-head);
+    font: 700 0.75rem var(--font-brand);
   }
-  @media (min-width: 880px) {
+  @media (min-width: 760px) {
     section.block {
       grid-template-columns: 200px minmax(0, 1fr);
     }
   }
 
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px 36px;
-  }
-  @media (min-width: 700px) {
-    .about {
-      grid-template-columns: 200px minmax(0, 1fr);
-    }
-  }
-  .portrait {
-    margin: 0;
-    width: min(200px, 100%);
-    aspect-ratio: 1 / 1;
-    border-radius: 16px;
-    overflow: hidden;
-  }
-  .portrait img,
-  .portrait svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .about-text p {
-    margin: 0 0 1em;
-    max-width: 38em;
-  }
   .facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
@@ -438,7 +437,7 @@ const interests = PROFILE.interests;
   }
   .facts dt {
     color: var(--muted);
-    font: 500 0.78rem var(--font-head);
+    font: 500 0.78rem var(--font-brand);
   }
   .facts dd {
     margin: 0;
@@ -457,7 +456,7 @@ const interests = PROFILE.interests;
   }
   .skill h3 {
     margin: 0;
-    font: 700 1.02rem var(--font-head);
+    font: 700 1.02rem var(--font-brand);
   }
   .skill-note {
     margin: 2px 0 12px;
@@ -476,7 +475,7 @@ const interests = PROFILE.interests;
     padding: 3px 10px;
     border: 1px solid var(--rule);
     border-radius: 999px;
-    font: 500 0.82rem var(--font-head);
+    font: 500 0.82rem var(--font-brand);
   }
 
   .interests {
@@ -487,14 +486,14 @@ const interests = PROFILE.interests;
     padding: 0;
     list-style: none;
   }
-  @media (min-width: 700px) {
+  @media (min-width: 760px) {
     .interests {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   .interests h3 {
     margin: 0 0 4px;
-    font: 600 1.02rem var(--font-body);
+    font: 600 1.02rem var(--font-primary);
   }
   .interests p {
     margin: 0;

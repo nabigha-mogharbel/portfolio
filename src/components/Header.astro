@@ -5,10 +5,21 @@ import Icn_theme from "../components/Icn_theme.astro";
 
 <header>
   <div class="wrap header-row">
-    <a class="brand" href={`${import.meta.env.BASE_URL}/`}>
+<a class="brand" href={`${import.meta.env.BASE_URL}/`}>
       {SITE.author}
     </a>
     <nav aria-label="Primary">
+      <a
+        href={`${import.meta.env.BASE_URL}/`}
+        aria-current={
+          Astro.url.pathname.replace(/\/$/, "") ===
+          `${import.meta.env.BASE_URL.replace(/\/$/, "")}`
+            ? "page"
+            : undefined
+        }
+      >
+        Bio
+      </a>
       <a
         href={`${import.meta.env.BASE_URL}/publications/`}
         aria-current={
@@ -31,6 +42,7 @@ import Icn_theme from "../components/Icn_theme.astro";
       >
         CV
       </a>
+      
       <button id="toggle-theme" aria-label="Toggle theme">
         <Icn_theme />
       </button>
@@ -39,6 +51,7 @@ import Icn_theme from "../components/Icn_theme.astro";
 </header>
 
 <style>
+
   a[aria-current="page"] {
     color: var(--accent);
     font-weight: 700;
@@ -55,7 +68,7 @@ import Icn_theme from "../components/Icn_theme.astro";
 
   .header-row {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
     padding-top: 22px;
@@ -63,18 +76,29 @@ import Icn_theme from "../components/Icn_theme.astro";
     border-bottom: 1px solid var(--rule);
   }
 
+
   .brand {
-    font: 700 1.05rem var(--font-head);
+    font-family:var(--font-brand);
+    font-size: 1.5rem;
+    font-weight: 700;
     text-decoration: none;
-    letter-spacing: -0.01em;
+    /* letter-spacing: -0.01em; */
   }
 
   nav {
     display: flex;
+    align-items: center;
     gap: 22px;
-    font: 500 0.95rem var(--font-head);
+    font: 500 0.95rem var(--font-brand);
   }
-
+  @media (max-width: 760px) {
+    nav {
+      gap: px;
+    }
+    .brand {
+      font-size: 1.25rem;
+    }
+  }
   nav a {
     text-decoration: none;
     color: var(--muted);
